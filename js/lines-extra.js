@@ -176,7 +176,7 @@ export const EXTRA = {
     'Ich schau nur. Ich sag nichts. …Die Herz-Fünf. Okay, ich sag doch was.',
     'Solitaire heißt „allein“. Aber du bist ja nicht allein. Ich bin hier.',
     'Bei Solitaire kann ich nicht gewinnen. Darum bin ich hier so entspannt.',
-    'Hast du gewusst, dass nicht jede Runde lösbar ist? Mach dir also keinen Stress.',
+    'Beim Ziehen von einer Karte teil ich nur lösbare Blätter aus. Wenn du feststeckst, liegt’s also an dir. Hihi.',
     'Ich mag das Geräusch, wenn eine Karte auf den Ablagestapel klickt.',
     'Könige zuerst in leere Spalten. Die sind da sehr eigen.',
     'Wenn du fertig bist, gibt’s eine Kaskade. Ich liebe die Kaskade.',

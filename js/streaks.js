@@ -57,3 +57,19 @@ function line(who, key, vars) {
   if (!bags[id] || !bags[id].length) bags[id] = arr.map((_, i) => i).sort(() => Math.random() - 0.5);
   return arr[bags[id].pop()].replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
 }
+
+// ---------- Siegesserien-Bonus (Blackjack, Baccarat) ----------
+// Eigene Serie pro Spiel. Ab dem 2. Sieg in Folge gibt es einen Aufschlag auf den Nettogewinn:
+// 2 Siege +10 %, 3 +20 %, 4 +30 %, ab 5 +50 %. Unentschieden lässt die Serie stehen, eine Niederlage setzt sie zurück.
+// Aufrufen statt einer eigenen Rechnung: gibt die Bonus-Chips zurück (schon gutgeschrieben) und die neue Serienlänge.
+const BONUS_RATE = [0, 0, 0.1, 0.2, 0.3, 0.5];
+export function winStreakBonus(game, result, net) {
+  const runs = store.d.winRun || (store.d.winRun = {});
+  if (result === 'loss') { runs[game] = 0; return { bonus: 0, n: 0 }; }
+  if (result !== 'win') return { bonus: 0, n: runs[game] || 0 };
+  const n = runs[game] = (runs[game] || 0) + 1;
+  const bonus = Math.round(Math.max(0, net) * BONUS_RATE[Math.min(n, BONUS_RATE.length - 1)]);
+  store.d.balance += bonus;
+  return { bonus, n };
+}
+export const bonusPercent = n => Math.round(BONUS_RATE[Math.min(n, BONUS_RATE.length - 1)] * 100);

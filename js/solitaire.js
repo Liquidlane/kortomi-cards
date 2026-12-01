@@ -8,6 +8,7 @@ import { celebrate, sparkleAt, batSwarm } from './fx.js';
 import { fmt, updateBalance, toast } from './ui.js';
 import { runCascade } from './cascade.js';
 import { noteResult } from './streaks.js';
+import { solveKlondike } from './klondike-solver.js';
 
 const M = 'sol';
 const $ = s => document.querySelector(s);
@@ -32,8 +33,17 @@ const isRed = c => !!RED[c.suit];
 const top = a => a[a.length - 1];
 
 // ---------- Zustand ----------
+// Bei „1 Karte ziehen“ nur nachweislich lösbare Blätter austeilen (gleicher Löser wie die Tagesaufgabe).
+// Der Löser rechnet mit 1 Karte und beliebig vielen Durchgängen, für „3 ziehen“ gilt die Garantie nicht.
+// Findet er nach einigen Versuchen nichts, bleibt es beim zuletzt gemischten Blatt.
+function solvableDeal(draw3) {
+  let deck = shuffle(newDeck(1));
+  if (draw3) return deck;
+  for (let n = 0; n < 12 && solveKlondike(deck, 50000) !== true; n++) deck = shuffle(newDeck(1));
+  return deck;
+}
 function newGame() {
-  const deck = challenge ? challenge.deck() : shuffle(newDeck(1));
+  const deck = challenge ? challenge.deck() : solvableDeal(store.d.settings.draw3);
   byUid = new Map(deck.map(c => [c.uid, c]));
   S = { stock: [], waste: [], found: [[], [], [], []], tab: [[], [], [], [], [], [], []], score: 0, moves: 0, time: 0, draw3: challenge ? false : store.d.settings.draw3, usedUndo: false, started: false, won: false };
   let k = 0;

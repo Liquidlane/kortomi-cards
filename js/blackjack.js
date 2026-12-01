@@ -6,7 +6,7 @@ import { store, unlock, chipValues } from './store.js';
 import { mountMascot, say, pick, setMood, jump } from './mascot.js';
 import { celebrate, burst } from './fx.js';
 import { fmt, updateBalance, toast } from './ui.js';
-import { noteResult } from './streaks.js';
+import { noteResult, winStreakBonus, bonusPercent } from './streaks.js';
 import { rescueIfBroke } from './rescue.js';
 
 const DECKS = 6, MIN_BET = 5, MAX_BET = 5000, MAX_HANDS = 4, CUT = 0.25;
@@ -552,6 +552,8 @@ function settle() {
   if (net > s.biggestWin) s.biggestWin = net;
   store.d.balance += returned;
   store.d.pendingBet = 0;
+  const sb = winStreakBonus('bj', net > 0 ? 'win' : net < 0 ? 'loss' : 'push', net);
+  if (sb.bonus) { net += sb.bonus; returned += sb.bonus; setTimeout(() => toast(`Siegesserie ×${sb.n}`, `+${bonusPercent(sb.n)} % Bonus · +${fmt(sb.bonus)}`), 900); }
   s.peak = Math.max(s.peak, store.d.balance);
   if (store.d.balance >= 10000) unlock('bj_rich');
   unlock('bj_first');

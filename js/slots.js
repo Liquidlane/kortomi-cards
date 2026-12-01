@@ -10,11 +10,11 @@
 // Linien: 1 = Mitte, 2 = oben, 3 = unten, 4 = Diagonale ↘, 5 = Diagonale ↗.
 // Eine Linie gewinnt bei drei gleichen Symbolen (Joker zählt als jedes Symbol, drei Joker = Joker-Gewinn)
 // oder, schwächer, bei zwei Bonbons ganz links (Joker zählt mit). Faktoren gelten für den GESAMTEINSATZ:
-//   3× Kortomi 50 · 3× Mond 15 · 3× Trank 6 · 3× Totenkopf 3 · 3× Fledermaus 1,6 · 3× Bonbon 0,6 · 2× Bonbon 0,2
+//   3× Kortomi 50 · 3× Mond 16 · 3× Trank 7 · 3× Totenkopf 3,4 · 3× Fledermaus 1,8 · 3× Bonbon 0,8 · 2× Bonbon 0,2
 // Abgezählt über alle 8.000 Ergebnisse:
-//   Auszahlungsquote (RTP) = 7.643 / 8.000 = 95,54 %   (Hausvorteil 4,46 %)
-//   Trefferquote (irgendein Gewinn) ≈ 42 %, davon ≈ 15 % unter dem Einsatz („Trostgewinn“)
-//   ≥ 5-facher Einsatz ≈ 1 von 27 Drehungen, ≥ 20-fach ≈ 1 von 350, drei Kortomis auf einer Linie = 1 von 1.600.
+//   Auszahlungsquote (RTP) = 8.714 / 8.000 ≈ 108,9 %   (bewusst spielerfreundlich: Vorteil beim Spieler)
+//   Trefferquote (irgendein Gewinn) ≈ 42 %, davon ≈ 13 % aller Drehungen unter dem Einsatz („Trostgewinn“)
+//   ≥ 5-facher Einsatz ≈ 1 von 21 Drehungen, ≥ 20-fach ≈ 1 von 350, drei Kortomis auf einer Linie = 1 von 1.600.
 // Alle Faktoren sind Vielfache von 0,2 und alle Chips Vielfache von 5, daher sind Auszahlungen immer ganze Chips.
 import { kortomiHeadEmblem, chipSVG } from './art.js';
 import { sfx, vibrate } from './audio.js';
@@ -59,7 +59,7 @@ const SYM = {
 const symSVG = (k, attrs = '') => `<svg viewBox="${SYM[k].vb || '0 0 100 100'}" ${attrs} aria-hidden="true">${SYM[k].body()}</svg>`;
 
 // Gewinntabelle: Faktor × Gesamteinsatz (siehe Mathematik oben)
-export const PAY = [['K', 50], ['M', 15], ['P', 6], ['S', 3], ['B', 1.6], ['C', 0.6]];
+export const PAY = [['K', 50], ['M', 16], ['P', 7], ['S', 3.4], ['B', 1.8], ['C', 0.8]];
 const PAY_OF = Object.fromEntries(PAY);
 const TWO_CANDY = 0.2;
 const REELS = ['CCCCCBBBBSSSPPMKCBSB', 'CCCCCBBBBSSSPPMKCBSP', 'CCCCCBBBBSSSPPMKCBSM'];

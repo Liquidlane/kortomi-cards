@@ -8,10 +8,10 @@ import { store, unlock, chipValues } from './store.js';
 import { rescueIfBroke } from './rescue.js';
 import { mountMascot, say, setMood, jump, pickLocal, dealer } from './mascot.js';
 import { celebrate } from './fx.js';
-import { fmt, updateBalance } from './ui.js';
+import { fmt, updateBalance, toast } from './ui.js';
 import { maybeTutorial, helpButton } from './tutorial.js';
 import { playRound, handTotal, payout } from './baccarat-rules.js';
-import { noteResult } from './streaks.js';
+import { noteResult, winStreakBonus, bonusPercent } from './streaks.js';
 
 const M = 'bac';
 const DECKS = 8, RESHUFFLE = 16, MAX_SPOT = 5000, ROAD = 36;
@@ -291,8 +291,10 @@ async function deal() {
 }
 
 function resolve(r, stake) {
-  const back = payout(bets, r);
-  const net = back - stake;
+  let back = payout(bets, r);
+  let net = back - stake;
+  const sb = winStreakBonus('bac', net > 0 ? 'win' : net < 0 ? 'loss' : 'push', net);
+  if (sb.bonus) { store.d.balance -= sb.bonus; back += sb.bonus; net += sb.bonus; setTimeout(() => toast(`Siegesserie ×${sb.n}`, `+${bonusPercent(sb.n)} % Bonus · +${fmt(sb.bonus)}`), 900); }
   const st = store.d.stats.bac;
   st.rounds++;
   if (r.natural) st.naturals++;
