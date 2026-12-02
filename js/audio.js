@@ -51,8 +51,8 @@ export function unlockAudio() {
     }
     voiceBank = buildVoiceBank(ctx);
   }
-  // iOS: Audio als "Wiedergabe" markieren, damit der Stumm-Schalter nicht stummschaltet (iOS 17+)
-  try { if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; } catch {}
+  // iOS: 'ambient' mischt sich mit anderer Wiedergabe (Videos, Musik) statt sie zu pausieren (iOS 17+)
+  try { if (navigator.audioSession && navigator.audioSession.type !== 'ambient') navigator.audioSession.type = 'ambient'; } catch {}
   // iOS kennt neben 'suspended' auch 'interrupted' (nach App-Wechsel, Anruf, Sperrbildschirm)
   if (ctx.state !== 'running') { const p = ctx.resume(); if (p && p.catch) p.catch(() => {}); }
   // iOS entsperrt WebAudio erst zuverlässig, wenn innerhalb der Geste etwas abgespielt wird
